@@ -1,9 +1,14 @@
+import Link from "next/link";
 import {
   COPYRIGHT_LINE,
   ITCH_URL,
+  ITCH_URL_VOL2,
   SRD_ATTRIBUTION,
   VOL1_ENTRY_LINK_LABEL,
+  VOL2_ENTRY_LINK_LABEL,
   isInBestiaryVol1,
+  isInBestiaryVol2,
+  type BestiaryGiant,
   type Faq,
 } from "@/lib/bestiary";
 
@@ -60,6 +65,28 @@ export function faqJsonLd(faqs: Faq[], id: string) {
   };
 }
 
+/** Catalogue names in a volume, each linking to its open entry. */
+export function BestiaryGiantList({ giants }: { giants: readonly BestiaryGiant[] }) {
+  return (
+    <ul className="mt-4 divide-y divide-border/70">
+      {giants.map((g) => (
+        <li
+          key={g.slug}
+          className="flex flex-wrap items-baseline justify-between gap-x-4 py-2"
+        >
+          <Link
+            href={`/giants/${g.slug}`}
+            className="font-[family-name:var(--font-cinzel)] text-accent-gold hover:underline"
+          >
+            {g.name}
+          </Link>
+          <span className="text-sm text-text-muted">{g.line}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /** Small, unobtrusive itch.io cross-link on Vol. 1 entry pages. No new images. */
 export function BestiaryVol1EntryLink({ slug }: { slug: string }) {
   if (!ITCH_URL || !isInBestiaryVol1(slug)) return null;
@@ -72,6 +99,23 @@ export function BestiaryVol1EntryLink({ slug }: { slug: string }) {
         className="text-accent-gold underline underline-offset-2 hover:text-accent-gold/80"
       >
         {VOL1_ENTRY_LINK_LABEL}
+      </a>
+    </p>
+  );
+}
+
+/** Same cross-link for Vol. 2. A slug is in one volume only. */
+export function BestiaryVol2EntryLink({ slug }: { slug: string }) {
+  if (!ITCH_URL_VOL2 || !isInBestiaryVol2(slug)) return null;
+  return (
+    <p className="mt-6 text-sm text-text-muted">
+      <a
+        href={ITCH_URL_VOL2}
+        target="_blank"
+        rel="noopener"
+        className="text-accent-gold underline underline-offset-2 hover:text-accent-gold/80"
+      >
+        {VOL2_ENTRY_LINK_LABEL}
       </a>
     </p>
   );

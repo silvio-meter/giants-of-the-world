@@ -4,7 +4,14 @@ import { GiantCard } from "@/components/GiantCard";
 import { RandomGiantButton } from "@/components/RandomGiantButton";
 import { getAllGiants, getFreeGiants } from "@/lib/giants";
 import { siteUrl } from "@/lib/site";
-import { ITCH_BUY_LABEL, ITCH_HERO_BUY_LABEL, ITCH_URL } from "@/lib/bestiary";
+import {
+  ITCH_BUY_LABEL,
+  ITCH_BUY_LABEL_VOL2,
+  ITCH_HERO_BUY_LABEL,
+  ITCH_HERO_BUY_LABEL_VOL2,
+  ITCH_URL,
+  ITCH_URL_VOL2,
+} from "@/lib/bestiary";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -133,15 +140,29 @@ export default function HomePage() {
             <RandomGiantButton />
           </div>
 
-          {ITCH_URL ? (
-            <a
-              href={ITCH_URL}
-              target="_blank"
-              rel="noopener"
-              className="mt-4 inline-flex max-w-full items-center justify-center rounded border border-accent-gold bg-accent-gold/10 px-5 py-3 text-center font-[family-name:var(--font-cinzel)] text-sm tracking-wide text-accent-gold transition hover:bg-accent-gold/20"
-            >
-              {ITCH_HERO_BUY_LABEL}
-            </a>
+          {ITCH_URL || ITCH_URL_VOL2 ? (
+            <div className="mt-4 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap">
+              {ITCH_URL ? (
+                <a
+                  href={ITCH_URL}
+                  target="_blank"
+                  rel="noopener"
+                  className="inline-flex max-w-full items-center justify-center rounded border border-accent-gold bg-accent-gold/10 px-5 py-3 text-center font-[family-name:var(--font-cinzel)] text-sm tracking-wide text-accent-gold transition hover:bg-accent-gold/20"
+                >
+                  {ITCH_HERO_BUY_LABEL}
+                </a>
+              ) : null}
+              {ITCH_URL_VOL2 ? (
+                <a
+                  href={ITCH_URL_VOL2}
+                  target="_blank"
+                  rel="noopener"
+                  className="inline-flex max-w-full items-center justify-center rounded border border-accent-gold bg-accent-gold/10 px-5 py-3 text-center font-[family-name:var(--font-cinzel)] text-sm tracking-wide text-accent-gold transition hover:bg-accent-gold/20"
+                >
+                  {ITCH_HERO_BUY_LABEL_VOL2}
+                </a>
+              ) : null}
+            </div>
           ) : null}
 
           <p className="mt-12 font-mono text-xs tracking-wider text-text-muted">
@@ -259,6 +280,19 @@ export default function HomePage() {
                   className="text-accent-gold hover:underline"
                 >
                   {ITCH_BUY_LABEL}
+                </a>
+              </>
+            ) : null}
+            {ITCH_URL_VOL2 ? (
+              <>
+                {" · "}
+                <a
+                  href={ITCH_URL_VOL2}
+                  target="_blank"
+                  rel="noopener"
+                  className="text-accent-gold hover:underline"
+                >
+                  {ITCH_BUY_LABEL_VOL2}
                 </a>
               </>
             ) : null}
