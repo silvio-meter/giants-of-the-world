@@ -4,7 +4,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ITCH_BUY_LABEL,
+  ITCH_BUY_LABEL_VOL2,
   ITCH_URL,
+  ITCH_URL_VOL2,
   SAMPLE_FAQS,
   SAMPLE_GIANTS,
   SAMPLE_ITCH_URL,
@@ -116,13 +118,13 @@ export default function FreeSamplePage() {
         ))}
       </ul>
 
-      <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
+      <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-3">
         <SampleDownloadLink href={SAMPLE_PDF_PATH} sku={SAMPLE_SKU} available={available} />
         <a
           href={SAMPLE_ITCH_URL}
           target="_blank"
           rel="noopener"
-          className="text-sm text-text-muted hover:text-accent-gold hover:underline"
+          className="text-sm whitespace-nowrap text-text-muted hover:text-accent-gold hover:underline"
         >
           Also on itch.io
         </a>
@@ -131,12 +133,25 @@ export default function FreeSamplePage() {
             href={ITCH_URL}
             target="_blank"
             rel="noopener"
-            className="text-sm text-accent-gold hover:underline"
+            className="text-sm whitespace-nowrap text-accent-gold hover:underline"
           >
             {ITCH_BUY_LABEL}
           </a>
         ) : null}
-        <Link href="/bestiary" className="text-sm text-accent-gold hover:underline">
+        {ITCH_URL_VOL2 ? (
+          <a
+            href={ITCH_URL_VOL2}
+            target="_blank"
+            rel="noopener"
+            className="text-sm whitespace-nowrap text-accent-gold hover:underline"
+          >
+            {ITCH_BUY_LABEL_VOL2}
+          </a>
+        ) : null}
+        <Link
+          href="/bestiary"
+          className="text-sm whitespace-nowrap text-accent-gold hover:underline"
+        >
           About the Giants Bestiary
         </Link>
       </div>
